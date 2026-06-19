@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiddenLand — Discover the Hidden Beauty of Tashkent</title>
+  <meta name="description" content="Authentic 3-day cultural experiences in Tashkent with local guides. Explore culture, history, architecture and local life. Book your tour today!" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #F5EFE0;
+      --clay: #C47F3A;
+      --clay-dark: #A0601A;
+      --deep: #1A1209;
+      --stone: #5C4A2A;
+      --muted: #8A7560;
+      --white: #FFFFFF;
+      --card-bg: #FDF8F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--deep);
+      color: var(--sand);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(26, 18, 9, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196, 127, 58, 0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--clay);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0.85;
+      transition: color 0.2s, opacity 0.2s;
+    }
+    .nav-links a:hover { color: var(--clay); opacity: 1; }
+    .nav-cta {
+      background: var(--clay);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      opacity: 1 !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--clay-dark) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      background:
+        linear-gradient(to bottom, rgba(26,18,9,0.7) 0%, rgba(26,18,9,0.4) 50%, rgba(26,18,9,0.85) 100%),
+        url('https://images.unsplash.com/photo-1596367407372-96cb88503db6?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      background: rgba(196, 127, 58, 0.12);
+      border: 1px solid rgba(196, 127, 58, 0.35);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--sand);
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { color: var(--clay); font-style: normal; }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(245, 239, 224, 0.8);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--clay);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--clay-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sand);
+      padding: 0.85rem 2rem;
+      border-radius: 5px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(245,239,224,0.4);
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--clay); color: var(--clay); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--clay);
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(245,239,224,0.6); letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+    /* SECTION COMMON */
+    section { padding: 5rem 5%; }
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--clay); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--sand); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 560px; }
+
+    /* ABOUT */
+    .about { background: #120D06; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-size: 0.95rem; }
+    .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .feature {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: rgba(196,127,58,0.06);
+      border: 1px solid rgba(196,127,58,0.15);
+      border-radius: 6px; padding: 1rem 1.2rem;
+    }
+    .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .feature-title { font-weight: 600; color: var(--sand); font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* TOUR */
+    .tour { background: var(--deep); }
+    .tour-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+    .tour-header .section-sub { margin: 0 auto; }
+    .days-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .day-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(196,127,58,0.15);
+      border-radius: 8px; padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .day-card:hover { transform: translateY(-4px); border-color: var(--clay); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .day-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--clay); margin-bottom: 0.5rem;
+    }
+    .day-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--deep); margin-bottom: 1rem; }
+    .day-items { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .day-items li {
+      font-size: 0.85rem; color: #5C4A2A;
+      display: flex; align-items: center; gap: 0.6rem; line-height: 1.4;
+    }
+    .day-items li::before { content: '→'; color: var(--clay); font-weight: 700; flex-shrink: 0; }
+
+    /* HIGHLIGHTS */
+    .highlights { background: #120D06; }
+    .highlights-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+    .highlights-header .section-sub { margin: 0 auto; }
+    .highlights-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .highlight-card {
+      border-radius: 8px; overflow: hidden;
+      position: relative; aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .highlight-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .highlight-card:hover img { transform: scale(1.05); }
+    .highlight-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, transparent 100%);
+      padding: 2rem 1.5rem 1.5rem;
+    }
+    .highlight-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--sand); margin-bottom: 0.4rem; }
+    .highlight-desc { font-size: 0.8rem; color: rgba(245,239,224,0.7); line-height: 1.5; }
+
+    /* PRICING */
+    .pricing { background: var(--deep); text-align: center; }
+    .pricing-header { max-width: 560px; margin: 0 auto 3rem; }
+    .pricing-header .section-sub { margin: 0 auto; }
+    .price-card {
+      max-width: 480px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 2px solid var(--clay);
+      border-radius: 12px; padding: 3rem 2.5rem;
+    }
+    .price-tag {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 700; color: var(--clay);
+      line-height: 1;
+    }
+    .price-tag span { font-size: 1.2rem; vertical-align: top; margin-top: 0.8rem; display: inline-block; }
+    .price-per { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; margin-top: 0.5rem; }
+    .price-includes { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; text-align: left; }
+    .price-includes li { display: flex; gap: 0.75rem; align-items: center; font-size: 0.9rem; color: var(--stone); }
+    .price-includes li::before { content: '✓'; color: var(--clay); font-weight: 700; flex-shrink: 0; }
+    .price-note { font-size: 0.78rem; color: var(--muted); margin-top: 1.2rem; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: #120D06; }
+    .testimonials-header { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
+    .testimonials-header .section-sub { margin: 0 auto; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .review-card {
+      background: var(--card-bg); border-radius: 8px;
+      padding: 1.75rem; border: 1px solid rgba(196,127,58,0.1);
+    }
+    .stars { color: var(--clay); font-size: 0.9rem; margin-bottom: 1rem; }
+    .review-text { font-size: 0.88rem; color: var(--stone); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .reviewer { font-weight: 600; font-size: 0.85rem; color: var(--deep); }
+    .reviewer-loc { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* BOOKING */
+    .booking {
+      background: linear-gradient(135deg, var(--clay) 0%, var(--clay-dark) 100%);
+      text-align: center; padding: 5rem 5%;
+    }
+    .booking h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--white); margin-bottom: 1rem;
+    }
+    .booking p { color: rgba(255,255,255,0.85); margin-bottom: 2rem; font-size: 1rem; }
+    .booking-form {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; max-width: 600px; margin: 0 auto;
+    }
+    .booking-form input {
+      flex: 1; min-width: 200px; padding: 0.85rem 1.2rem;
+      border: none; border-radius: 5px; font-size: 0.95rem;
+      font-family: 'Inter', sans-serif; outline: none;
+      background: rgba(255,255,255,0.15); color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .booking-form input::placeholder { color: rgba(255,255,255,0.6); }
+    .booking-card {
+      max-width: 480px; margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px; padding: 2rem;
+    }
+    .booking-fields { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1rem; }
+    .booking-fields input {
+      width: 100%; padding: 0.85rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 5px;
+      font-size: 0.95rem; font-family: 'Inter', sans-serif;
+      background: rgba(255,255,255,0.12); color: var(--white); outline: none;
+    }
+    .booking-fields input::placeholder { color: rgba(255,255,255,0.55); }
+    .booking-fields input:focus { border-color: rgba(255,255,255,0.7); }
+    .btn-white {
+      width: 100%; background: var(--white); color: var(--clay-dark);
+      padding: 0.9rem 2rem; border-radius: 5px;
+      font-weight: 700; font-size: 0.95rem; border: none;
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .btn-white:hover { transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep); padding: 3rem 5%;
+      border-top: 1px solid rgba(196,127,58,0.15);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--clay); font-weight: 700; text-decoration: none;
+    }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--clay); }
+    .footer-copy { color: var(--muted); font-size: 0.78rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-inner, .days-grid, .highlights-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .about-img { max-height: 380px; }
+      .highlights-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 4%; }
+      .nav-links { display: none; }
+      .highlights-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    /* SCROLL ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">HiddenLand</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tour">Tour</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Tashkent, Uzbekistan</div>
+  <h1>Discover the <em>Hidden Beauty</em> of Tashkent</h1>
+  <p>Authentic 3-day cultural experiences with local guides. Explore culture, history, architecture, and the real life of this ancient city.</p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-primary">Book Your Tour</a>
+    <a href="#tour" class="btn-outline">View Itinerary</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Days of Discovery</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Happy Travelers</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Local Guides</div></div>
+    <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated Experience</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="fade-in">
+      <img
+        class="about-img"
+        src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80"
+        alt="Tashkent local guide"
+      />
+    </div>
+    <div class="fade-in">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">Real Tashkent, Seen Through Local Eyes</h2>
+      <p class="section-sub">HiddenLand was born from a love of showing travelers what guidebooks miss — the teahouses, the neighbourhood bazaars, the architectural gems tucked in quiet streets.</p>
+      <div class="about-features" style="margin-top: 2rem;">
+        <div class="feature">
+          <div class="feature-icon">🧭</div>
+          <div>
+            <div class="feature-title">Born-and-raised Local Guides</div>
+            <div class="feature-desc">Every guide grew up in Tashkent and speaks fluent English. No scripts — just genuine stories.</div>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🏛️</div>
+          <div>
+            <div class="feature-title">Off-the-Beaten-Path Itinerary</div>
+            <div class="feature-desc">We visit places most tourists never discover — hidden courtyards, local workshops, and secret viewpoints.</div>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🍽️</div>
+          <div>
+            <div class="feature-title">Authentic Food Experiences</div>
+            <div class="feature-desc">Eat where locals eat. Try real plov, samsa, and shurpa at places with zero tourist markup.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOUR ITINERARY -->
+<section class="tour" id="tour">
+  <div class="tour-header fade-in">
+    <div class="section-eyebrow">The Itinerary</div>
+    <h2 class="section-title">3 Days, Countless Memories</h2>
+    <p class="section-sub">A carefully crafted journey through Tashkent's most compelling layers — ancient, Soviet, and modern all at once.</p>
+  </div>
+  <div class="days-grid">
+    <div class="day-card fade-in">
+      <div class="day-label">Day 01</div>
+      <div class="day-title">Old City & Spiritual Heart</div>
+      <ul class="day-items">
+        <li>Khast Imam Complex & Islamic library</li>
+        <li>Chorsu Bazaar — the city's oldest market</li>
+        <li>Kukeldash Madrasah architecture</li>
+        <li>Local teahouse lunch with craftsmen</li>
+        <li>Hidden neighbourhood walk at sunset</li>
+      </ul>
+    </div>
+    <div class="day-card fade-in">
+      <div class="day-label">Day 02</div>
+      <div class="day-title">Soviet Heritage & Art Scene</div>
+      <ul class="day-items">
+        <li>Tashkent Metro — the world's most beautiful</li>
+        <li>Amir Timur Square & grand boulevard</li>
+        <li>State Fine Arts Museum</li>
+        <li>Plov Centre — the legendary lunch spot</li>
+        <li>Local ceramics & craft workshops</li>
+      </ul>
+    </div>
+    <div class="day-card fade-in">
+      <div class="day-label">Day 03</div>
+      <div class="day-title">Modern Tashkent & Farewell</div>
+      <ul class="day-items">
+        <li>New Uzbekistan Park & skyline views</li>
+        <li>Alisher Navoi Opera Theatre exterior</li>
+        <li>Yankee Bazaar — local flea market</li>
+        <li>Hidden rooftop café with city views</li>
+        <li>Traditional farewell dinner with family</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="highlights">
+  <div class="highlights-header fade-in">
+    <div class="section-eyebrow">What You'll See</div>
+    <h2 class="section-title">Tashkent's Most Remarkable Spots</h2>
+    <p class="section-sub">From ancient mosaics to Soviet mosaics — the city holds a thousand beautiful contradictions.</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card fade-in">
+      <img src="https://images.unsplash.com/photo-1596036981248-f4da0b3e553e?w=600&q=80" alt="Chorsu Bazaar" />
+      <div class="highlight-overlay">
+        <div class="highlight-name">Chorsu Bazaar</div>
+        <div class="highlight-desc">2,000 years of trade under a single blue dome</div>
+      </div>
+    </div>
+    <div class="highlight-card fade-in">
+      <img src="https://images.unsplash.com/photo-1587271339318-2e78e3ef8f5c?w=600&q=80" alt="Tashkent Metro" />
+      <div class="highlight-overlay">
+        <div class="highlight-name">Tashkent Metro</div>
+        <div class="highlight-desc">Underground palace — each station is a masterpiece</div>
+      </div>
+    </div>
+    <div class="highlight-card fade-in">
+      <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Local Life" />
+      <div class="highlight-overlay">
+        <div class="highlight-name">Local Life</div>
+        <div class="highlight-desc">The real Tashkent lives in its courtyards and kitchens</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header fade-in">
+    <div class="section-eyebrow">What's Included</div>
+    <h2 class="section-title">One Fair Price, Everything Included</h2>
+    <p class="section-sub">No hidden fees. No awkward moments at the end of the day.</p>
+  </div>
+  <div class="price-card fade-in">
+    <div class="price-tag"><span>$</span>149</div>
+    <div class="price-per">per person · 3-day full experience</div>
+    <ul class="price-includes">
+      <li>Personal local guide for all 3 days</li>
+      <li>All entrance tickets & museum fees</li>
+      <li>3 authentic local lunches included</li>
+      <li>Private transport between locations</li>
+      <li>Welcome dinner with a local family</li>
+      <li>All tips and service charges included</li>
+      <li>Small groups — max 6 people per tour</li>
+    </ul>
+    <a href="#booking" class="btn-primary" style="display:block; text-align:center;">Reserve Your Spot</a>
+    <p class="price-note">Free cancellation up to 48 hours before the tour. No deposit required.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header fade-in">
+    <div class="section-eyebrow">What Travelers Say</div>
+    <h2 class="section-title">Real Stories from Real Guests</h2>
+    <p class="section-sub">Every review here is from someone who walked these streets with us.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I've traveled to 40 countries and this was genuinely one of the most memorable experiences I've ever had. The guide took us places no tourist ever goes."</p>
+      <div class="reviewer">Sarah M.</div>
+      <div class="reviewer-loc">London, UK</div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The food alone was worth the trip. We ate at a family home on day three and I nearly cried — the warmth, the flavors. Nothing like it."</p>
+      <div class="reviewer">Marcus T.</div>
+      <div class="reviewer-loc">Berlin, Germany</div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Our guide's knowledge of Soviet architecture and Uzbek history was extraordinary. Three days felt like a full university course — but fun."</p>
+      <div class="reviewer">Aiko N.</div>
+      <div class="reviewer-loc">Tokyo, Japan</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <h2>Ready to Explore Tashkent?</h2>
+  <p>Fill in your details and we'll confirm your tour within 2 hours.</p>
+  <div class="booking-card">
+    <div class="booking-fields">
+      <input id="book-name" type="text" placeholder="Your full name" />
+      <input id="book-phone" type="tel" placeholder="Your phone number" />
+    </div>
+    <button class="btn-white" onclick="handleBook()">Reserve My Spot</button>
+    <div id="book-msg" style="margin-top:1rem; font-size:0.85rem; min-height:1.2rem;"></div>
+  </div>
+  <p style="font-size:0.8rem; color:rgba(255,255,255,0.6); margin-top:1.2rem;">We reply within 2 hours. No payment needed to reserve.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">HiddenLand</a>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#tour">Tour</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 HiddenLand. Tashkent, Uzbekistan.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ⬇️ PASTE YOUR GOOGLE APPS SCRIPT URL HERE
+  const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+  async function handleBook() {
+    const name = document.getElementById('book-name').value.trim();
+    const phone = document.getElementById('book-phone').value.trim();
+    const msg = document.getElementById('book-msg');
+
+    if (!name) { showMsg('Please enter your full name.', 'red'); return; }
+    if (!phone) { showMsg('Please enter your phone number.', 'red'); return; }
+
+    const btn = document.querySelector('.btn-white');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, date: new Date().toLocaleString() })
+      });
+      showMsg('✓ Booking received! We\'ll contact you within 2 hours.', 'green');
+      btn.textContent = '✓ Booked!';
+      document.getElementById('book-name').value = '';
+      document.getElementById('book-phone').value = '';
+    } catch (e) {
+      showMsg('Something went wrong. Please try WhatsApp instead.', 'red');
+      btn.textContent = 'Reserve My Spot';
+      btn.disabled = false;
+    }
+  }
+
+  function showMsg(text, color) {
+    const msg = document.getElementById('book-msg');
+    msg.textContent = text;
+    msg.style.color = color === 'green' ? '#b9f6ca' : '#ff8a80';
+  }
+</script>
+</body>
+</html>
